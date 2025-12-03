@@ -4,120 +4,23 @@
 <meta charset="UTF-8">
 <title>KARL – Assistente Studenti</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <style>
-    body {
-        margin: 0;
-        font-family: "Inter", sans-serif;
-        background: #f6f7fb;
-        color: #222;
-    }
-
-    header {
-        background: #4A6CF7;
-        padding: 1rem 2rem;
-        color: white;
-        text-align: center;
-        font-size: 1.6rem;
-        font-weight: 700;
-        letter-spacing: 1px;
-    }
-
-    .container {
-        padding: 20px;
-        max-width: 900px;
-        margin: auto;
-    }
-
-    h2 {
-        margin-top: 40px;
-        margin-bottom: 10px;
-        color: #333;
-    }
-
-    .section {
-        background: white;
-        padding: 20px;
-        border-radius: 12px;
-        margin-bottom: 30px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-    }
-
-    /* CHAT */
-    #chat-box {
-        height: 250px;
-        overflow-y: auto;
-        border: 1px solid #ddd;
-        padding: 10px;
-        border-radius: 10px;
-        background: #fafafa;
-    }
-
-    .msg {
-        margin: 10px 0;
-        padding: 10px;
-        border-radius: 10px;
-        max-width: 80%;
-    }
-
-    .user {
-        background: #dfe6ff;
-        align-self: flex-end;
-        margin-left: auto;
-    }
-
-    .bot {
-        background: #e8e8e8;
-    }
-
-    #chat-input {
-        width: 100%;
-        padding: 12px;
-        margin-top: 10px;
-        border-radius: 8px;
-        border: 1px solid #ccc;
-    }
-
-    /* ARGO MOCK TABLES */
-    table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 15px;
-    }
-
-    th, td {
-        padding: 10px;
-        border-bottom: 1px solid #ddd;
-        text-align: left;
-    }
-
-    th {
-        background: #f0f2f5;
-    }
-
-    /* Pomodoro */
-    #pomodoro-display {
-        font-size: 2.6rem;
-        text-align: center;
-        font-weight: 700;
-        margin-bottom: 15px;
-    }
-
-    button {
-        padding: 10px 18px;
-        background: #4A6CF7;
-        color: white;
-        border: none;
-        border-radius: 10px;
-        cursor: pointer;
-        margin-right: 10px;
-        font-size: 1rem;
-    }
-
-    button:hover {
-        opacity: 0.9;
-    }
-
+body { margin:0; font-family:"Inter",sans-serif; background:#f6f7fb; color:#222; }
+header { background:#4A6CF7; padding:1rem 2rem; color:white; text-align:center; font-size:1.6rem; font-weight:700; letter-spacing:1px; }
+.container { padding:20px; max-width:900px; margin:auto; }
+h2 { margin-top:40px; margin-bottom:10px; color:#333; }
+.section { background:white; padding:20px; border-radius:12px; margin-bottom:30px; box-shadow:0 4px 12px rgba(0,0,0,0.05); }
+#chat-box { height:250px; overflow-y:auto; border:1px solid #ddd; padding:10px; border-radius:10px; background:#fafafa; display:flex; flex-direction:column; }
+.msg { margin:10px 0; padding:10px; border-radius:10px; max-width:80%; }
+.user { background:#dfe6ff; align-self:flex-end; margin-left:auto; }
+.bot { background:#e8e8e8; align-self:flex-start; }
+#chat-input { width:100%; padding:12px; margin-top:10px; border-radius:8px; border:1px solid #ccc; }
+table { width:100%; border-collapse:collapse; margin-top:15px; }
+th, td { padding:10px; border-bottom:1px solid #ddd; text-align:left; }
+th { background:#f0f2f5; }
+#pomodoro-display { font-size:2.6rem; text-align:center; font-weight:700; margin-bottom:15px; }
+button { padding:10px 18px; background:#4A6CF7; color:white; border:none; border-radius:10px; cursor:pointer; margin-right:10px; font-size:1rem; }
+button:hover { opacity:0.9; }
 </style>
 </head>
 <body>
@@ -126,73 +29,80 @@
 
 <div class="container">
 
-    <!-- CHAT -->
-    <section class="section">
-        <h2>💬 Chat con KARL</h2>
-        <div id="chat-box"></div>
-        <input id="chat-input" placeholder="Scrivi un messaggio...">
-    </section>
+<!-- CHAT -->
+<section class="section">
+<h2>💬 Chat con KARL</h2>
+<div id="chat-box"></div>
+<input id="chat-input" placeholder="Scrivi un messaggio e premi Invio...">
+</section>
 
-    <!-- ARGO MOCK -->
-    <section class="section">
-        <h2>🗂️ Registro ARGO (Modalità Mock)</h2>
+<!-- ARGO MOCK -->
+<section class="section">
+<h2>🗂️ Registro ARGO (Mock)</h2>
 
-        <h3>📊 Voti</h3>
-        <table>
-            <tr><th>Materia</th><th>Voto</th><th>Data</th></tr>
-            <tr><td>Matematica</td><td>8</td><td>12/11/2025</td></tr>
-            <tr><td>Italiano</td><td>7</td><td>10/11/2025</td></tr>
-            <tr><td>Scienze</td><td>9</td><td>05/11/2025</td></tr>
-        </table>
+<h3>📊 Voti</h3>
+<table>
+<tr><th>Materia</th><th>Voto</th><th>Data</th></tr>
+<tr><td>Matematica</td><td>8</td><td>12/11/2025</td></tr>
+<tr><td>Italiano</td><td>7</td><td>10/11/2025</td></tr>
+<tr><td>Scienze</td><td>9</td><td>05/11/2025</td></tr>
+</table>
 
-        <h3>📝 Compiti</h3>
-        <table>
-            <tr><th>Materia</th><th>Descrizione</th><th>Scadenza</th></tr>
-            <tr><td>Storia</td><td>Riassunto capitolo 4</td><td>14/11/2025</td></tr>
-            <tr><td>Inglese</td><td>Esercizi pag 92</td><td>13/11/2025</td></tr>
-        </table>
+<h3>📝 Compiti</h3>
+<table>
+<tr><th>Materia</th><th>Descrizione</th><th>Scadenza</th></tr>
+<tr><td>Storia</td><td>Riassunto capitolo 4</td><td>14/11/2025</td></tr>
+<tr><td>Inglese</td><td>Esercizi pag 92</td><td>13/11/2025</td></tr>
+</table>
 
-        <h3>📅 Orario</h3>
-        <table>
-            <tr><th>Ora</th><th>Materia</th></tr>
-            <tr><td>8:00</td><td>Matematica</td></tr>
-            <tr><td>9:00</td><td>Italiano</td></tr>
-            <tr><td>10:00</td><td>Scienze</td></tr>
-        </table>
+<h3>📅 Orario</h3>
+<table>
+<tr><th>Ora</th><th>Materia</th></tr>
+<tr><td>8:00</td><td>Matematica</td></tr>
+<tr><td>9:00</td><td>Italiano</td></tr>
+<tr><td>10:00</td><td>Scienze</td></tr>
+</table>
 
-        <h3>📘 Assenze</h3>
-        <table>
-            <tr><th>Data</th><th>Motivo</th></tr>
-            <tr><td>03/11/2025</td><td>Malattia</td></tr>
-        </table>
-    </section>
+<h3>📘 Assenze</h3>
+<table>
+<tr><th>Data</th><th>Motivo</th></tr>
+<tr><td>03/11/2025</td><td>Malattia</td></tr>
+</table>
+</section>
 
-    <!-- Pomodoro -->
-    <section class="section">
-        <h2>🕒 Timer Pomodoro</h2>
-        <div id="pomodoro-display">25:00</div>
-        <button onclick="startPomodoro()">Start</button>
-        <button onclick="stopPomodoro()">Stop</button>
-        <button onclick="resetPomodoro()">Reset</button>
-    </section>
+<!-- Pomodoro -->
+<section class="section">
+<h2>🕒 Timer Pomodoro</h2>
+<div id="pomodoro-display">25:00</div>
+<button onclick="startPomodoro()">Start</button>
+<button onclick="stopPomodoro()">Stop</button>
+<button onclick="resetPomodoro()">Reset</button>
+</section>
 
-    <!-- Eventi -->
-    <section class="section">
-        <h2>📅 Eventi e Appuntamenti</h2>
-        <table>
-            <tr><th>Evento</th><th>Data</th></tr>
-            <tr><td>Partita scolastica</td><td>20/11/2025</td></tr>
-            <tr><td>Uscita didattica</td><td>01/12/2025</td></tr>
-        </table>
-    </section>
+<!-- Eventi -->
+<section class="section">
+<h2>📅 Eventi e Appuntamenti</h2>
+<table>
+<tr><th>Evento</th><th>Data</th></tr>
+<tr><td>Partita scolastica</td><td>20/11/2025</td></tr>
+<tr><td>Uscita didattica</td><td>01/12/2025</td></tr>
+</table>
+</section>
 
 </div>
 
 <script>
-/* ---------------------- CHAT MOCK AI ---------------------- */
-
+// CHAT KARL
 const chatBox = document.getElementById("chat-box");
 const chatInput = document.getElementById("chat-input");
+
+// ARGO MOCK
+const argoData = {
+    voti: "Matematica 8, Italiano 7, Scienze 9",
+    compiti: "Storia - Riassunto capitolo 4, Inglese - Esercizi pag 92",
+    orario: "8:00 Matematica, 9:00 Italiano, 10:00 Scienze",
+    eventi: "Partita scolastica 20/11/2025, Uscita didattica 01/12/2025"
+};
 
 function addMsg(text, sender="bot") {
     const div = document.createElement("div");
@@ -202,53 +112,46 @@ function addMsg(text, sender="bot") {
     chatBox.scrollTop = chatBox.scrollHeight;
 }
 
-chatInput.addEventListener("keydown", e => {
-    if (e.key === "Enter" && chatInput.value.trim() !== "") {
-        const msg = chatInput.value;
-        addMsg(msg, "user");
-        chatInput.value = "";
+function mockReply(message) {
+    const msg = message.toLowerCase();
+    if(msg.includes("voti")) return "📊 Voti: " + argoData.voti;
+    if(msg.includes("compiti")) return "📝 Compiti: " + argoData.compiti;
+    if(msg.includes("orario")) return "📅 Orario: " + argoData.orario;
+    if(msg.includes("eventi")) return "📌 Eventi: " + argoData.eventi;
+    if(msg.includes("pomodoro")) return "⏱️ Pomodoro consigliato: 25 min lavoro + 5 min pausa";
+    return `🤖 KARL: Non ho capito, prova a scrivere "voti", "compiti", "orario", "eventi" o "pomodoro".`;
+}
 
-        // Risposta mock
-        setTimeout(() => {
-            addMsg("Ehi! Sono KARL 👋 Posso aiutarti con voti, compiti, timer e molto altro!", "bot");
-        }, 400);
+chatInput.addEventListener("keydown", e => {
+    if(e.key==="Enter" && chatInput.value.trim()!==""){
+        const msg = chatInput.value;
+        addMsg(msg,"user");
+        chatInput.value = "";
+        const reply = mockReply(msg);
+        addMsg(reply,"bot");
     }
 });
 
-/* ---------------------- POMODORO ---------------------- */
-
-let pomodoroTime = 25 * 60;
+// POMODORO
+let pomodoroTime = 25*60;
 let timerInterval = null;
 
 function updatePomodoro() {
-    const m = String(Math.floor(pomodoroTime / 60)).padStart(2,'0');
-    const s = String(pomodoroTime % 60).padStart(2,'0');
+    const m = String(Math.floor(pomodoroTime/60)).padStart(2,'0');
+    const s = String(pomodoroTime%60).padStart(2,'0');
     document.getElementById("pomodoro-display").textContent = `${m}:${s}`;
 }
 
 function startPomodoro(){
-    if (timerInterval) return;
-    timerInterval = setInterval(() => {
-        if (pomodoroTime > 0) {
-            pomodoroTime--;
-            updatePomodoro();
-        } else {
-            clearInterval(timerInterval);
-            alert("Pomodoro terminato!");
-        }
-    }, 1000);
+    if(timerInterval) return;
+    timerInterval = setInterval(()=>{
+        if(pomodoroTime>0){ pomodoroTime--; updatePomodoro(); }
+        else{ clearInterval(timerInterval); alert("Pomodoro terminato!"); }
+    },1000);
 }
 
-function stopPomodoro(){
-    clearInterval(timerInterval);
-    timerInterval = null;
-}
-
-function resetPomodoro(){
-    stopPomodoro();
-    pomodoroTime = 25 * 60;
-    updatePomodoro();
-}
+function stopPomodoro(){ clearInterval(timerInterval); timerInterval=null; }
+function resetPomodoro(){ stopPomodoro(); pomodoroTime=25*60; updatePomodoro(); }
 
 updatePomodoro();
 </script>
